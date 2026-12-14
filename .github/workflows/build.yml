@@ -33,23 +33,3 @@ jobs:
             dist/*.exe
             dist/*.dmg
             dist/*.AppImage
-
-  web:
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Собрать сайт
-        run: |
-          mkdir site
-          cp -r index.html manifest.json icon*.png js lib site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v4
