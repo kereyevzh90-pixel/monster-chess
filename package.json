@@ -1,0 +1,45 @@
+{
+  "name": "monster-chess",
+  "productName": "Дом монстра",
+  "version": "1.0.0",
+  "description": "Хоррор-шахматы: выиграй у монстра, чтобы выжить",
+  "main": "main.js",
+  "author": "monster-chess",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --publish never",
+    "build:mac": "electron-builder --mac dmg --publish never",
+    "build:linux": "electron-builder --linux AppImage --publish never"
+  },
+  "build": {
+    "appId": "com.monsterchess.game",
+    "productName": "Дом монстра",
+    "files": [
+      "main.js",
+      "index.html",
+      "manifest.json",
+      "icon*.png",
+      "js/**/*",
+      "lib/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Game"
+    },
+    "icon": "build/icon.png"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
