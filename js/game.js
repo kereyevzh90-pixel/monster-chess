@@ -86,7 +86,7 @@
   function say(text, seconds) {
     const el = $('subtitle');
     seconds = seconds || Math.max(2.4, text.length * 0.08);
-    el.textContent = text;
+    el.textContent = tr(text);
     el.classList.add('on');
     monster.talking = seconds * 0.7;
     Sound.say(text);
@@ -95,11 +95,11 @@
     return wait(seconds);
   }
   function hint(text, seconds) {
-    $('hint').textContent = text;
+    $('hint').textContent = tr(text);
     clearTimeout(hintTimer);
     if (seconds) hintTimer = setTimeout(() => { $('hint').textContent = ''; }, seconds * 1000);
   }
-  const prompt_ = text => { $('prompt').textContent = text; };
+  const prompt_ = text => { $('prompt').textContent = tr(text); };
   const pickOne = a => a[Math.random() * a.length | 0];
   const LINES = {
     cheat: ['Так не ходят. Ты думал, я не замечу?', 'Нет такого хода. Ты обманул меня?', 'Фигура не ходит так! Ты за дурака меня держишь?', 'Жульничать вздумал? Я вижу всё.', 'Это не по правилам. А значит — ты проиграл.'],
@@ -272,7 +272,7 @@
 
   async function monsterTurn() {
     const myRun = run;
-    $('turn').textContent = 'Он думает…';
+    $('turn').textContent = tr('Он думает…');
     const started = performance.now();
     const res = await askEngine();
     if (myRun !== run) return;
@@ -405,7 +405,7 @@
   function startPlayerTurn() {
     playerTurn = true;
     idle = 0;
-    $('turn').textContent = puzzle ? `ЗАДАЧА: мат за ${puzzle.left} ${puzzle.left > 1 ? 'хода' : 'ход'}` : engine.inCheck() ? 'ШАХ! Твой ход' : 'Твой ход';
+    $('turn').textContent = tr(puzzle ? `ЗАДАЧА: мат за ${puzzle.left} ${puzzle.left > 1 ? 'хода' : 'ход'}` : engine.inCheck() ? 'ШАХ! Твой ход' : 'Твой ход');
     refreshMarks();
   }
 
@@ -882,8 +882,8 @@
 
   function showEnd(title, text, dead) {
     mode = 'end';
-    $('endTitle').textContent = title;
-    $('endText').textContent = text;
+    $('endTitle').textContent = tr(title);
+    $('endText').textContent = tr(text);
     $('end').className = 'screen ' + (dead ? 'dead' : 'alive');
     $('end').hidden = false;
     heart = 0;
